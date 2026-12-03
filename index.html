@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Penetrări statice CPT – Făgărașu Nou 2026 · BBCGEOTECHNIC</title>
+<meta name="description" content="Raport interactiv al penetrărilor statice CPT executate la Făgărașu Nou (jud. Tulcea) în noiembrie 2026: date brute și filtrate, Ic, SBT, stratificație interpretată și secțiune geotehnică, poziții și fotografii de teren. BBCGEOTECHNIC pentru GEO-TECH SRL Gheorgheni.">
+<link rel="icon" href="assets/logo_bbcgeotechnic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --navy:#0A2F4F; --blue:#0069B4; --blue-l:#E6F0F8; --orange:#F28C00; --orange-l:#FDEBD3;
+  --ink:#1B2430; --ink-2:#4A5560; --ink-3:#7B8794; --line:#D9DFE5; --line-2:#EDF0F3;
+  --bg:#FFFFFF; --bg-2:#F6F8FA; --ok:#2E8B57; --red:#B23A3A;
+  --sans:"Barlow",system-ui,Segoe UI,Arial,sans-serif; --cond:"Barlow Condensed","Barlow",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg-2);font-size:15px;line-height:1.5}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:1000}
+.topbar .wrap{display:flex;align-items:center;gap:22px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:#fff} .brand:hover{text-decoration:none}
+.brand .mark{background:var(--orange);color:var(--navy);font-family:var(--cond);font-weight:700;font-size:19px;width:38px;height:38px;border-radius:6px;display:grid;place-items:center}
+.brand b{font-family:var(--cond);font-size:20px;font-weight:600;display:block;line-height:1.1}
+.brand small{color:#B9CADB;font-size:12.5px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#D6E2EE;padding:8px 12px;border-radius:5px;font-weight:500;font-size:14.5px}
+nav a:hover{background:rgba(255,255,255,.1);text-decoration:none} nav a.on{background:var(--orange);color:var(--navy)}
+main{padding:26px 0 60px}
+h1{font-family:var(--cond);font-size:34px;font-weight:600;color:var(--navy);margin:0 0 4px;line-height:1.15}
+h2{font-family:var(--cond);font-size:24px;font-weight:600;color:var(--navy);margin:0}
+h3{font-family:var(--cond);font-size:18px;font-weight:600;color:var(--navy);margin:0}
+.lead{color:var(--ink-2);max-width:900px;margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 26px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{font-family:var(--cond);font-size:30px;color:var(--navy);display:block;line-height:1.1}
+.kpi span{color:var(--ink-3);font-size:13px}
+section.block{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 0 22px;overflow:hidden}
+.sec-h{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.sec-h .n{color:var(--ink-3);font-size:13px}
+.sec-h .sp{margin-left:auto}
+.in{padding:16px 18px}
+#map{height:480px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;padding:16px 18px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink);background:#fff;display:flex;flex-direction:column;transition:.15s}
+.card:hover{box-shadow:0 6px 18px rgba(10,47,79,.14);transform:translateY(-2px);text-decoration:none}
+.card .ph{height:150px;background:#dfe5ea center/cover}
+.card .bd{padding:12px 14px;display:flex;gap:10px}
+.card .bd b{font-family:var(--cond);font-size:21px;color:var(--navy);display:block;line-height:1.1}
+.card .bd small{color:var(--ink-3);display:block}
+.card .bar{width:12px;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;min-height:74px;border:1px solid rgba(0,0,0,.25)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:10px;background:var(--blue-l);color:var(--blue);vertical-align:middle}
+.tag.ref{background:var(--orange-l);color:#9A5A00}
+table.tbl{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl th{font-weight:600;text-align:left;color:var(--ink-2);background:var(--bg-2);padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:6px 9px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.tbl td.num,.tbl th.num{text-align:right;font-family:var(--mono);font-size:12.5px}
+.scroll{overflow-x:auto}
+.tbl td.mono,.tbl td.num{white-space:nowrap}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:5px;padding:7px 12px;font:500 13.5px var(--sans);cursor:pointer;display:inline-block}
+.btn:hover{background:var(--blue);text-decoration:none} .btn.l{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.l.on{background:var(--blue-l);border-color:var(--blue)}
+.back{display:inline-block;margin-bottom:10px;font-size:14px}
+.dh{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.dh .pn{margin-left:auto;display:flex;gap:8px}
+.dh .pn a{border:1px solid var(--line);background:#fff;border-radius:5px;padding:6px 12px;font-weight:500}
+.dh .pn a.dis{visibility:hidden}
+.grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.kv:last-child{border:0} .kv span{color:var(--ink-3)} .kv b{font-weight:500;text-align:right}
+.mono{font-family:var(--mono);font-size:12.5px}
+.note{background:var(--orange-l);border-left:3px solid var(--orange);padding:9px 12px;border-radius:4px;font-size:14px;margin:0 0 12px}
+.charts{display:flex;gap:0;overflow-x:auto;padding:8px 10px 12px}
+.charts svg{flex:none;display:block}
+.charts text{font-family:var(--sans);font-size:11px;fill:var(--ink-2)}
+.charts .tt{font-weight:600;fill:var(--navy);font-size:12.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);padding:0 18px 12px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.legend em{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.25)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px 18px}
+.gal img{width:100%;height:170px;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block;background:#dfe5ea}
+#mini{height:260px}
+#lb{position:fixed;inset:0;background:rgba(8,20,32,.93);display:none;z-index:3000;align-items:center;justify-content:center;flex-direction:column}
+#lb.open{display:flex} #lb img{max-width:94vw;max-height:84vh;border-radius:4px}
+#lb .cap{color:#D6E2EE;margin-top:10px;font-size:14px} #lb button{position:absolute;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:14px}
+#lb .x{top:6px;right:12px} #lb .p{left:8px;top:45%} #lb .nx{right:8px;top:45%}
+footer{color:var(--ink-3);font-size:13px;padding:0 0 40px}
+.leaflet-container{font-family:var(--sans)} .leaflet-popup-content{margin:10px 12px;font-size:13px}
+.leaflet-popup-content b{font-family:var(--cond);font-size:16px;color:var(--navy)}
+.lbl{background:var(--navy);color:#fff;border:0;border-radius:4px;font:600 12px var(--cond);padding:1px 6px;box-shadow:none}
+.lbl:before{display:none}
+ul.cl{margin:6px 0 0;padding-left:20px} ul.cl li{margin-bottom:5px}
+.brand .logo{background:#fff;border-radius:6px;padding:3px 7px;height:44px;display:flex;align-items:center}
+.brand .logo img{height:36px;display:block}
+.cbar{display:flex;height:9px;border-radius:2px;overflow:hidden;border:1px solid rgba(0,0,0,.2);min-width:120px}
+.cbar i{display:block}
+.cbl{display:block;color:var(--ink-3);font-size:11.5px;margin-top:2px}
+.sw{display:inline-block;width:11px;height:11px;border:1px solid rgba(0,0,0,.35);border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg.sect{width:100%;height:auto;display:block}
+svg.sect text{font-family:var(--sans);font-size:11px;fill:var(--ink-2)} svg.sect .tt{font-weight:600;fill:var(--navy);font-size:12.5px}
+tr.first td{border-top:2px solid var(--line)}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:16px 18px}
+.doc{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.doc:hover{border-color:var(--blue);text-decoration:none;background:var(--blue-l)}
+.doc .ic{flex:none;width:38px;height:44px;border-radius:4px;display:grid;place-items:center;color:#fff;font:700 11px var(--cond)}
+.doc b{display:block;color:var(--navy)} .doc small{color:var(--ink-3)}
+.firm{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.firm img{height:46px} .firm span{flex:1;min-width:260px}
+@media print{.topbar{position:static} nav,.btn,.pn{display:none!important} body{background:#fff} #map{height:420px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo"><img src="assets/logo_bbcgeotechnic.png" alt="BBCGEOTECHNIC"></span><span><b>Penetrări statice CPT · Făgărașu Nou</b><small>jud. Tulcea · noiembrie 2026 · pentru GEO-TECH SRL Gheorgheni</small></span></a>
+  <nav>
+    <a href="#/" data-nav="/">Sinteză</a>
+    <a href="#/strat" data-nav="/strat">Stratificație</a>
+    <a href="#/cpt" data-nav="/cpt">CPT</a>
+    <a href="#/filtrare" data-nav="/filtrare">Filtrare</a>
+    <a href="#/foto" data-nav="/foto">Foto</a>
+    <a href="#/tabel" data-nav="/tabel">Tabel</a>
+  </nav>
+</div></header>
+<main><div class="wrap" id="app"><p>Se încarcă datele…</p></div></main>
+<div class="wrap"><footer id="foot"></footer></div>
+<div id="lb"><button class="x" onclick="closeLB()">×</button><button class="p" onclick="stepLB(-1)">‹</button><button class="nx" onclick="stepLB(1)">›</button><img id="lb-img" alt=""><div class="cap" id="lb-cap"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+let D, CPT, META, FULL=null, map=null, LB=null, qcCap=true;
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf = (v,d=2) => v==null||!isFinite(v) ? '–' : Number(v).toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const n1 = v => nf(v,1), n2 = v => nf(v,2), n0 = v => nf(v,0);
+const fmtDate = s => s ? s.split('-').reverse().join('.') : '–';
+const sbtCol = k => k ? META.sbt_culori[k] : '#5A5A5A';
+const sbtName = s => s.sbt ? `${s.sbt} – ${META.sbt[s.sbt]}` : s.nume;
+
+function sbtBar(t){
+  const H = t.adancime_corectata;
+  return `<div class="bar">${t.straturi_sbt.map(s=>`<i style="flex:${Math.max(s.pana_la-s.de_la,H*0.02)};background:${sbtCol(s.sbt)}" title="${esc(sbtName(s))}"></i>`).join('')}</div>`;
+}
+function cptCard(t){
+  const p = t.poze.find(x=>true);
+  return `<a class="card" href="#/cpt/${t.id}"><div class="ph" style="background-image:url('${p?p.thumb:''}')"></div>
+    <div class="bd">${sbtBar(t)}<div><b>${t.id} ${t.refuz?'<span class="tag ref">refuz</span>':''}</b>
+    <small>${fmtDate(t.data)} · ${n2(t.adancime)} m</small><small>q<sub>c</sub> mediu ${n2(t.sumar.qc_med)} MPa · I<sub>c</sub> ${n2(t.sumar.Ic_med)}</small></div></div></a>`;
+}
+
+/* ---------- Sinteză ---------- */
+function renderHome(){
+  const nref = CPT.filter(t=>t.refuz).length;
+  $('app').innerHTML = `
+  <h1>${esc(META.titlu)}</h1>
+  <p class="lead">${META.nr} penetrări statice cu con electric (fără u<sub>2</sub>), executate între ${fmtDate(META.perioada.de_la)} și ${fmtDate(META.perioada.pana_la)} la ${esc(META.amplasament)}.
+  Datele sunt prelucrate din fișierele brute Geo-Explorer; valorile aberante sunt filtrate după reguli declarate, iar înregistrarea brută se păstrează alături.
+  Lucrare executată de BBCGEOTECHNIC pentru GEO-TECH SRL Gheorgheni.</p>
+  <div class="kpis">
+    <div class="kpi"><b>${META.nr}</b><span>penetrări CPT</span></div>
+    <div class="kpi"><b>${n2(META.ml)} m</b><span>lungime totală penetrată</span></div>
+    <div class="kpi"><b>${n2(Math.min(...CPT.map(t=>t.adancime)))} – ${n2(Math.max(...CPT.map(t=>t.adancime)))} m</b><span>adâncimi atinse</span></div>
+    <div class="kpi"><b>${nref} din ${META.nr}</b><span>oprite prin refuz pe strat tare</span></div>
+  </div>
+  <section class="block"><div class="sec-h"><h2>Poziții</h2><span class="n">GPS teren (etichetele fotografiate la punct) și planul din KMZ</span></div><div id="map"></div></section>
+  <section class="block"><div class="sec-h"><h2>Penetrări</h2><span class="n">bara colorată = straturile de comportament SBTn</span></div><div class="cards">${CPT.map(cptCard).join('')}</div></section>
+  <section class="block"><div class="sec-h"><h2>Stratificație pe scurt</h2><span class="sp"><a class="btn" href="#/strat">Secțiunea geotehnică →</a></span></div><div class="in"><ul class="cl">
+    <li><b>0 – 0,75…1,75 m:</b> praf argilos (loess) afânat, cu solul vegetal; q<sub>c</sub> ≈ 1 MPa.</li>
+    <li><b>Până la roca de bază sau până la 14,6 m:</b> praf argilos (loess) plastic vârtos, q<sub>c</sub> ≈ 2,7 MPa, R<sub>f</sub> ≈ 5 % – același loess ca la Dăeni.</li>
+    <li><b>Deasupra rocii (CPT-12, CPT-16):</b> 1,1–1,4 m de loess umed, plastic consistent – vârtos (q<sub>c</sub> ≈ 1,3 MPa).</li>
+    <li><b>Șisturi verzi alterate (refuz):</b> CPT-14 la 6,50 m, CPT-16 la 9,37 m, CPT-12 la 12,36 m; CPT-2 și CPT-7 nu au atins roca până la 14,6 m.</li>
+  </ul></div></section>
+  <section class="block"><div class="sec-h"><h2>Documente</h2></div>${docsHTML()}</section>
+  <section class="block"><div class="sec-h"><h2>Observații asupra datelor</h2></div><div class="in"><ul class="cl">
+    <li><b>Refuz:</b> ${CPT.filter(t=>t.refuz).map(t=>`${t.id} la ${n2(t.adancime)} m (q<sub>c</sub> până la ${n1(t.sumar.qc_max_brut)} MPa)`).join(', ')}. ${CPT.filter(t=>!t.refuz).map(t=>t.id).join(' și ')} s-au oprit la ${CPT.filter(t=>!t.refuz).map(t=>n2(t.adancime)).join(' și ')} m fără refuz.</li>
+    <li><b>Comportament:</b> deasupra zonei de refuz, toate cele ${META.nr} profile se încadrează în zonele SBTn 3–5 (argilă – praf argilos – praf nisipos), cu q<sub>c</sub> mediu între ${n2(Math.min(...CPT.map(t=>t.sumar.qc_med)))} și ${n2(Math.max(...CPT.map(t=>t.sumar.qc_med)))} MPa.</li>
+    <li><b>Deriva de zero</b> a conului după test: q<sub>c</sub> între ${n0(Math.min(...CPT.map(t=>Math.abs(t.zero.qc_MPa)))*1000)} și ${n0(Math.max(...CPT.map(t=>Math.abs(t.zero.qc_MPa)))*1000)} kPa, f<sub>s</sub> între ${n0(Math.min(...CPT.map(t=>Math.abs(t.zero.fs_MPa)))*1000)} și ${n0(Math.max(...CPT.map(t=>Math.abs(t.zero.fs_MPa)))*1000)} kPa (în valoare absolută, toate negative).</li>
+    <li><b>Ceasul aparatului</b> nu era reglat: toate fișierele au data 27-09-2026 și ora de start 00:00–00:04. Datele de execuție sunt cele scrise pe etichetele fotografiate la fiecare punct.</li>
+    <li><b>Apa subterană:</b> nu există o măsurătoare; I<sub>c</sub> și SBTn sunt calculate în ipoteza „fără nivel hidrostatic în adâncimea investigată”.</li>
+  </ul></div></section>
+  <section class="block"><div class="sec-h"><h2>Echipament și ipoteze de calcul</h2></div><div class="in">
+    <div class="kv"><span>Echipament</span><b>${esc(META.echipament)}</b></div>
+    <div class="kv"><span>Operator</span><b>${esc([...new Set(CPT.map(t=>t.operator))].join(', '))}</b></div>
+    <div class="kv"><span>Ipoteze</span><b>${esc(META.ipoteze)}</b></div>
+    <div class="kv"><span>Filtrarea valorilor aberante</span><b><a href="#/filtrare">regulile F1–F3 și numărul de citiri modificate</a></b></div>
+  </div></section>`;
+  try{ initMap(); }catch(e){ $('map').innerHTML='<p class="in">Harta nu a putut fi încărcată.</p>'; }
+}
+function initMap(){
+  if(map){ map.remove(); map=null; }
+  map = L.map('map',{scrollWheelZoom:false});
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}).addTo(map);
+  const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+  const gT = L.layerGroup().addTo(map), gP = L.layerGroup().addTo(map);
+  CPT.forEach(t=>{
+    if(t.plan){
+      L.circleMarker([t.plan.lat,t.plan.lon],{radius:5,color:'#fff',weight:1.5,fillColor:'#7B8794',fillOpacity:.9}).addTo(gP).bindPopup(`<div><b>${t.id} – plan</b><br>poziția din KMZ; la ${n1(t.plan.dist)} m de punctul executat</div>`);
+      L.polyline([[t.plan.lat,t.plan.lon],[t.lat,t.lon]],{color:'#fff',weight:1,dashArray:'3 3'}).addTo(gP);
+    }
+    L.circleMarker([t.lat,t.lon],{radius:8,color:'#fff',weight:2,fillColor:t.refuz?'#F28C00':'#0069B4',fillOpacity:1}).addTo(gT)
+      .bindTooltip(t.id,{permanent:true,direction:'top',offset:[0,-8],className:'lbl'})
+      .bindPopup(`<div><b>${t.id}</b><br>${fmtDate(t.data)} · ${n2(t.adancime)} m${t.refuz?' · refuz':''}<br>q<sub>c</sub> mediu ${n2(t.sumar.qc_med)} MPa<br><a href="#/cpt/${t.id}">deschide profilul →</a></div>`);
+  });
+  L.control.layers({'Satelit':sat,'Hartă':osm},{'CPT executate (GPS teren)':gT,'Poziții din plan (KMZ)':gP},{collapsed:false}).addTo(map);
+  map.fitBounds(L.latLngBounds(CPT.map(t=>[t.lat,t.lon])).pad(0.25));
+}
+
+/* ---------- lista CPT ---------- */
+function renderList(){
+  $('app').innerHTML = `<h1>Penetrări CPT</h1><p class="lead">Alege un punct pentru profilul complet: date brute și filtrate, I<sub>c</sub>, straturi SBTn, poziție și fotografii.</p>
+  <section class="block"><div class="cards">${CPT.map(cptCard).join('')}</div></section>`;
+}
+
+/* ---------- grafice ---------- */
+const PX = 46; // px pe metru
+function track(o){
+  const {w, dep, title, xmax, xmin=0, series, vlines=[], first=false} = o;
+  const mt=44, mb=10, ml=first?40:10, mr=12, H=dep*PX, W=w+ml+mr;
+  const X = v => ml + (Math.min(Math.max(v,xmin),xmax)-xmin)/(xmax-xmin)*w, Y = z => mt + z*PX;
+  let g = `<svg width="${W}" height="${H+mt+mb}" viewBox="0 0 ${W} ${H+mt+mb}"><rect x="${ml}" y="${mt}" width="${w}" height="${H}" fill="#fff" stroke="#C5CDD5"/>`;
+  g += `<text class="tt" x="${ml+w/2}" y="14" text-anchor="middle">${title}</text>`;
+  const nt = o.ticks || 5;
+  for(let k=0;k<=nt;k++){ const v=xmin+(xmax-xmin)*k/nt, x=X(v);
+    g += `<line x1="${x}" y1="${mt}" x2="${x}" y2="${mt+H}" stroke="#EDF0F3"/><text x="${x}" y="${mt-6}" text-anchor="middle">${Number(v.toFixed(2)).toLocaleString('ro-RO')}</text>`; }
+  for(let m=0;m<=dep;m++){ g += `<line x1="${ml}" y1="${Y(m)}" x2="${ml+w}" y2="${Y(m)}" stroke="#EDF0F3"/>`; if(first) g += `<text x="${ml-6}" y="${Y(m)+4}" text-anchor="end">${m}</text>`; }
+  if(first) g += `<text x="12" y="${mt+H/2}" transform="rotate(-90 12 ${mt+H/2})" text-anchor="middle">Adâncime [m]</text>`;
+  vlines.forEach(v => g += `<line x1="${X(v)}" y1="${mt}" x2="${X(v)}" y2="${mt+H}" stroke="#9AA5B1" stroke-dasharray="4 3"/>`);
+  series.forEach(s=>{
+    let d='', pen=false;
+    for(let i=0;i<s.z.length;i++){ const v=s.v[i]; if(v==null){pen=false;continue;} d += (pen?'L':'M')+X(v).toFixed(1)+' '+Y(s.z[i]).toFixed(1); pen=true; }
+    g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.sw||1.3}" stroke-linejoin="round"/>`;
+    if(s.marks) s.marks.forEach(m => g += `<circle cx="${X(m[1])}" cy="${Y(m[0])}" r="2.4" fill="none" stroke="${m[2]}" stroke-width="1.1"/>`);
+  });
+  return g + '</svg>';
+}
+function sbtTrack(t, dep){
+  const mt=44, w=64, ml=10;
+  let g = `<svg width="${w+ml+142}" height="${dep*PX+mt+10}"><text class="tt" x="${ml+w/2}" y="14" text-anchor="middle">SBTn</text><rect x="${ml}" y="${mt}" width="${w}" height="${dep*PX}" fill="#fff" stroke="#C5CDD5"/>`;
+  t.straturi_sbt.forEach(s=>{ const y=mt+s.de_la*PX, h=Math.max((s.pana_la-s.de_la)*PX,3);
+    g += `<rect x="${ml}" y="${y}" width="${w}" height="${h}" fill="${sbtCol(s.sbt)}" stroke="rgba(0,0,0,.4)" stroke-width=".6"/>`;
+    if(h>16) g += `<text x="${ml+w/2}" y="${y+h/2+4}" text-anchor="middle" style="font-weight:600;fill:#1B2430">${s.sbt||''}</text>`;
+    g += `<text x="${ml+w+8}" y="${y+Math.min(h/2+4,Math.max(h,12))}">${s.sbt?esc(META.sbt[s.sbt]):'refuz'}</text>`; });
+  return g + '</svg>';
+}
+function geoTrack(t,dep){
+  const st=S.teste.find(o=>o.id===t.id); if(!st) return '';
+  const mt=44, w=40, ml=14;
+  let g=`<svg width="${w+ml+138}" height="${dep*PX+mt+10}"><text class="tt" x="${ml+w/2}" y="14" text-anchor="middle">Strat</text><text x="${ml+w/2}" y="28" text-anchor="middle" style="font-size:10px">geotehnic</text><rect x="${ml}" y="${mt}" width="${w}" height="${dep*PX}" fill="#fff" stroke="#C5CDD5"/>`;
+  st.straturi.forEach(s=>{ const y=mt+s.de_la*PX, h=Math.max((s.pana_la-s.de_la)*PX,3), l=LD(s.cod);
+    g+=`<rect x="${ml}" y="${y}" width="${w}" height="${h}" fill="${l.culoare}" stroke="rgba(0,0,0,.45)" stroke-width=".6"/>`;
+    if(h>14) g+=`<text x="${ml+w/2}" y="${y+h/2+4}" text-anchor="middle" style="font-weight:600;fill:${s.cod===4?'#fff':'#1B2430'}">${s.cod}</text>`;
+    g+=`<text x="${ml+w+8}" y="${y+Math.min(h/2+4,Math.max(h,12))}"><a href="#/strat">${esc(l.scurt)}</a></text>`; });
+  return g+'</svg>';
+}
+function charts(t){
+  const dep = Math.ceil(t.adancime_corectata);
+  const hasRef = t.refuz, cap = hasRef && qcCap;
+  const qmaxAll = Math.max(...t.qc_brut), qlim = cap ? 10 : Math.max(5, Math.ceil(qmaxAll/5)*5);
+  const fmax = Math.max(100, Math.ceil(Math.max(...t.fs_brut)/100)*100);
+  const mk = (arr, f, col) => { const o=[]; for(let i=0;i<arr.length;i++) if(f[i]===3 || f[i]===1) o.push([t.z[i], Math.max(arr[i],0), col]); return o; };
+  return `<div class="charts">
+    ${track({first:true,w:230,dep,title:'q<tspan baseline-shift="sub" font-size="9">c</tspan> [MPa]'+(cap?' – scară limitată la 10 MPa':''),xmax:qlim,series:[{z:t.z,v:t.qc_brut,color:'#B9C2CC',sw:1.6},{z:t.z,v:t.qc,color:'#0A2F4F',marks:mk(t.qc_brut,t.f_qc,'#B23A3A')}]})}
+    ${track({w:190,dep,title:'f<tspan baseline-shift="sub" font-size="9">s</tspan> [kPa]',xmax:fmax,series:[{z:t.z,v:t.fs_brut.map(v=>Math.max(v,0)),color:'#E3BDBD',sw:1.6},{z:t.z,v:t.fs,color:'#A23B3B',marks:mk(t.fs_brut,t.f_fs,'#B23A3A')}]})}
+    ${track({w:115,dep,title:'R<tspan baseline-shift="sub" font-size="9">f</tspan> [%]',xmax:10,series:[{z:t.z,v:t.Rf,color:'#2E7D57'}]})}
+    ${track({w:115,dep,title:'I<tspan baseline-shift="sub" font-size="9">c</tspan> [–]',xmin:1,xmax:4,ticks:3,vlines:[1.31,2.05,2.6,2.95,3.6],series:[{z:t.z,v:t.Ic,color:'#1B2430'}]})}
+    ${sbtTrack(t,dep)}
+    ${S?geoTrack(t,dep):''}
+  </div>
+  <div class="legend"><span><i style="border-color:#B9C2CC"></i>brut</span><span><i style="border-color:#0A2F4F"></i>filtrat</span>
+    <span><svg width="12" height="12" style="vertical-align:-2px"><circle cx="6" cy="6" r="3" fill="none" stroke="#B23A3A" stroke-width="1.2"/></svg> citire eliminată (F1) sau vârf izolat (F3)</span>
+    <span>linii întrerupte la I<sub>c</sub>: limitele zonelor SBTn (1,31 · 2,05 · 2,60 · 2,95 · 3,60)</span></div>`;
+}
+
+/* ---------- detaliu CPT ---------- */
+function loadFull(){ return FULL ? Promise.resolve(FULL) : fetch('cpt.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>FULL=j); }
+function galHTML(poze, titlu){
+  if(!poze.length) return '';
+  window._gal = window._gal || {}; const key = titlu; window._gal[key] = poze.map(p=>({src:p.src, cap:`${titlu} · foto ${p.src.split('/').pop().replace('.jpg','')}${p.trimisa?' · trimisă '+p.trimisa.split(' ')[0].split('-').reverse().join('.')+' '+p.trimisa.split(' ')[1]:''}`}));
+  return `<section class="block"><div class="sec-h"><h2>Fotografii de teren – ${esc(titlu)}</h2><span class="n">${poze.length} fotografii</span></div>
+    <div class="gal">${poze.map((p,k)=>`<img loading="lazy" src="${p.thumb}" alt="${esc(titlu)} foto ${k+1}" onclick="openLB('${esc(key)}',${k})">`).join('')}</div></section>`;
+}
+function renderDetail(id){
+  const t0 = CPT.find(x=>x.id===id); if(!t0){ location.hash='#/cpt'; return; }
+  $('app').innerHTML = `<a class="back" href="#/cpt">← Înapoi la lista CPT</a><p>Se încarcă datele penetrării…</p>`;
+  Promise.all([loadFull(), loadStrat().catch(()=>null)]).then(([F])=>{
+    const t = F.teste.find(x=>x.id===id); t.poze = t0.poze;
+    const k = CPT.findIndex(x=>x.id===id), prev = CPT[k-1], next = CPT[k+1], f = t.filtru;
+    $('app').innerHTML = `
+    <a class="back" href="#/cpt">← Înapoi la lista CPT</a>
+    <div class="dh"><div><h1>${t.id} ${t.refuz?'<span class="tag ref">refuz</span>':''}</h1><span style="color:var(--ink-2)">${fmtDate(t.data)} · ${n2(t.adancime)} m · operator ${esc(t.operator)}</span></div>
+      <div class="pn"><a class="${prev?'':'dis'}" href="#/cpt/${prev?prev.id:''}">‹ ${prev?prev.id:''}</a><a class="${next?'':'dis'}" href="#/cpt/${next?next.id:''}">${next?next.id:''} ›</a></div></div>
+    ${t.nota?`<p class="note">${esc(t.nota)}</p>`:''}
+    <section class="block"><div class="sec-h"><h2>Profil CPT</h2><span class="n">pas 1 cm · adâncime corectată cu înclinarea</span>
+      <span class="sp">${t.refuz?`<button class="btn l ${qcCap?'on':''}" onclick="qcCap=!qcCap;renderDetail('${t.id}')">${qcCap?'Arată q<sub>c</sub> la scară completă':'Limitează q<sub>c</sub> la 10 MPa'}</button> `:''}
+      <a class="btn l" href="csv/${t.id}_prelucrat.csv" download>CSV prelucrat</a></span></div>
+      ${charts(t)}</section>
+    <div class="grid2"><div>
+      <section class="block"><div class="sec-h"><h2>Straturi de comportament (SBTn)</h2><span class="n">Robertson 2009 · valori filtrate</span></div><div class="scroll"><table class="tbl">
+        <thead><tr><th>Interval [m]</th><th>Comportament</th><th class="num">q<sub>c</sub> med [MPa]</th><th class="num">q<sub>c</sub> min–max</th><th class="num">f<sub>s</sub> med [kPa]</th><th class="num">R<sub>f</sub> [%]</th><th class="num">I<sub>c</sub></th><th class="num">γ [kN/m³]</th></tr></thead>
+        <tbody>${t.straturi_sbt.map(s=>`<tr><td class="mono">${n2(s.de_la)} – ${n2(s.pana_la)}</td><td><span style="display:inline-block;width:11px;height:11px;background:${sbtCol(s.sbt)};border:1px solid rgba(0,0,0,.3);border-radius:2px;margin-right:6px;vertical-align:-1px"></span>${esc(sbtName(s))}</td>
+          <td class="num">${n2(s.qc_med)}</td><td class="num">${n2(s.qc_min)} – ${n2(s.qc_max)}</td><td class="num">${n1(s.fs_med)}</td><td class="num">${n2(s.Rf_med)}</td><td class="num">${n2(s.Ic_med)}</td><td class="num">${n1(s.gamma_med)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="in" style="color:var(--ink-2);font-size:13.5px">Limitele sunt limite de comportament (I<sub>c</sub>), nu limite litologice; straturile sub 0,5 m sunt contopite cu vecinul. ${t.refuz?'Zona de refuz de la bază este separată și nu intră în mediile straturilor de deasupra.':''}</div></section>
+      <section class="block"><div class="sec-h"><h2>Medii pe benzi de 1 m</h2><span class="n">valori filtrate</span></div><div class="scroll"><table class="tbl">
+        <thead><tr><th>Bandă [m]</th><th class="num">q<sub>c</sub> med</th><th class="num">q<sub>c</sub> min</th><th class="num">q<sub>c</sub> max</th><th class="num">f<sub>s</sub> med [kPa]</th><th class="num">R<sub>f</sub> [%]</th><th class="num">I<sub>c</sub></th><th>SBTn</th></tr></thead>
+        <tbody>${t.benzi_1m.map(b=>`<tr><td class="mono">${b.de_la} – ${n2(b.pana_la)}</td><td class="num">${n2(b.qc_med)}</td><td class="num">${n2(b.qc_min)}</td><td class="num">${n2(b.qc_max)}</td><td class="num">${n1(b.fs_med)}</td><td class="num">${n2(b.Rf_med)}</td><td class="num">${n2(b.Ic_med)}</td><td>${b.sbt||'–'}</td></tr>`).join('')}</tbody></table></div></section>
+    </div><div>
+      <section class="block"><div class="sec-h"><h3>Date generale</h3></div><div class="in">
+        <div class="kv"><span>Data (eticheta de teren)</span><b>${fmtDate(t.data)}</b></div>
+        <div class="kv"><span>Adâncime atinsă</span><b>${n2(t.adancime)} m</b></div>
+        <div class="kv"><span>Oprire</span><b>${esc(t.oprire.replace(/(\d)\.(\d)/g,'$1,$2'))}</b></div>
+        <div class="kv"><span>Fișier / nr. test</span><b class="mono">${esc(t.fisier)} / ${esc(t.test_nr)}</b></div>
+        <div class="kv"><span>Con</span><b>${esc(t.con)}</b></div>
+        <div class="kv"><span>Durata penetrării</span><b>${n1(t.durata_min)} min</b></div>
+        <div class="kv"><span>Înclinare maximă</span><b>${n2(t.incl_max)}°</b></div>
+        <div class="kv"><span>Deriva de zero după test</span><b>q<sub>c</sub> ${n0(t.zero.qc_MPa*1000)} kPa · f<sub>s</sub> ${n0(t.zero.fs_MPa*1000)} kPa</b></div>
+        <div class="kv"><span>Viteză în afara 2 ± 0,5 cm/s</span><b>${t.viteza.n_afara} din ${t.viteza.n} citiri</b></div>
+        <div class="kv"><span>q<sub>c</sub> mediu / maxim${t.refuz?' (fără zona de refuz)':''}</span><b>${n2(t.sumar.qc_med)} / ${n2(t.sumar.qc_max)} MPa</b></div>
+        <div class="kv"><span>R<sub>f</sub> mediu · I<sub>c</sub> mediu</span><b>${n2(t.sumar.Rf_med)} % · ${n2(t.sumar.Ic_med)}</b></div>
+      </div></section>
+      <section class="block"><div class="sec-h"><h3>Filtrare</h3><span class="n"><a href="#/filtrare">reguli</a></span></div><div class="in">
+        <div class="kv"><span>Citiri în total</span><b>${f.n}</b></div>
+        <div class="kv"><span>Opriri pentru adăugarea tijei</span><b>${f.opriri}</b></div>
+        <div class="kv"><span>q<sub>c</sub> modificat (F1 / F2 / F3)</span><b>${f.qc_F1} / ${f.qc_F2} / ${f.qc_F3} · ${n2(f.qc_pct)} %</b></div>
+        <div class="kv"><span>f<sub>s</sub> modificat (F1 / F2 / F3)</span><b>${f.fs_F1} / ${f.fs_F2} / ${f.fs_F3} · ${n2(f.fs_pct)} %</b></div>
+        <div class="kv"><span>Corecția maximă</span><b>q<sub>c</sub> ${n2(f.dqc_max)} MPa · f<sub>s</sub> ${n1(f.dfs_max)} kPa</b></div>
+      </div></section>
+      <section class="block"><div class="sec-h"><h3>Poziție</h3></div><div id="mini"></div><div class="in">
+        <div class="kv"><span>GPS teren</span><b class="mono">N ${esc(t.gps_dms[0])} · E ${esc(t.gps_dms[1])}</b></div>
+        <div class="kv"><span>WGS84</span><b class="mono">${nf(t.lat,6)} / ${nf(t.lon,6)}</b></div>
+        ${t.stereo70?`<div class="kv"><span>Stereo 70 (est / nord)</span><b class="mono">${nf(t.stereo70.est,1)} / ${nf(t.stereo70.nord,1)}</b></div>`:''}
+        ${t.plan?`<div class="kv"><span>Distanța față de poziția din plan</span><b>${n1(t.plan.dist)} m</b></div>`:''}
+        <div style="color:var(--ink-3);font-size:13px;margin-top:6px">Coordonatele de teren sunt notate la 0,1″ (circa 2–3 m); Stereo 70 rezultă din ele prin transformare.</div>
+      </div></section>
+    </div></div>
+    ${galHTML(t.poze, t.id)}`;
+    if(!window.L) return;
+    const m2 = L.map('mini',{scrollWheelZoom:false,zoomControl:false}).setView([t.lat,t.lon],17);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}).addTo(m2);
+    CPT.forEach(o => L.circleMarker([o.lat,o.lon],{radius:o.id===t.id?8:5,color:'#fff',weight:2,fillColor:o.id===t.id?'#F28C00':'#0069B4',fillOpacity:1}).addTo(m2).bindTooltip(o.id));
+    if(t.plan) L.circleMarker([t.plan.lat,t.plan.lon],{radius:4,color:'#fff',weight:1.5,fillColor:'#7B8794',fillOpacity:.9}).addTo(m2).bindTooltip(t.id+' – plan');
+  });
+}
+
+/* ---------- filtrare ---------- */
+function renderFilter(){
+  const tot = k => CPT.reduce((s,t)=>s+t.filtru[k],0);
+  $('app').innerHTML = `<h1>Filtrarea valorilor aberante</h1>
+  <p class="lead">Regulile de mai jos se aplică identic pe toate penetrările. Înregistrarea brută rămâne neschimbată: este desenată cu gri în fiecare profil și se află, alături de valorile filtrate și de codul filtrului pe fiecare citire, în fișierele CSV.</p>
+  <section class="block"><div class="sec-h"><h2>Reguli</h2></div><div class="scroll"><table class="tbl"><thead><tr><th>Cod</th><th>Ce se caută</th><th>Regulă</th><th>Ce se face</th></tr></thead>
+    <tbody>${META.filtru.map(f=>`<tr><td><b>${f.cod}</b></td><td>${esc(f.nume)}</td><td>${esc(f.regula)}</td><td>${esc(f.actiune)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="in" style="color:var(--ink-2)">${esc(META.filtru_nota)}</div></section>
+  <section class="block"><div class="sec-h"><h2>Citiri modificate</h2><span class="n">număr de citiri (pas 1 cm)</span></div><div class="scroll"><table class="tbl">
+    <thead><tr><th>CPT</th><th class="num">Citiri</th><th class="num">Opriri tijă</th><th class="num">q<sub>c</sub> F1</th><th class="num">q<sub>c</sub> F2</th><th class="num">q<sub>c</sub> F3</th><th class="num">q<sub>c</sub> %</th><th class="num">f<sub>s</sub> F1</th><th class="num">f<sub>s</sub> F2</th><th class="num">f<sub>s</sub> F3</th><th class="num">f<sub>s</sub> %</th><th class="num">Δq<sub>c</sub> max [MPa]</th><th class="num">Δf<sub>s</sub> max [kPa]</th></tr></thead>
+    <tbody>${CPT.map(t=>{const f=t.filtru; return `<tr><td><a href="#/cpt/${t.id}"><b>${t.id}</b></a></td><td class="num">${f.n}</td><td class="num">${f.opriri}</td><td class="num">${f.qc_F1}</td><td class="num">${f.qc_F2}</td><td class="num">${f.qc_F3}</td><td class="num">${n2(f.qc_pct)}</td><td class="num">${f.fs_F1}</td><td class="num">${f.fs_F2}</td><td class="num">${f.fs_F3}</td><td class="num">${n2(f.fs_pct)}</td><td class="num">${n2(f.dqc_max)}</td><td class="num">${n1(f.dfs_max)}</td></tr>`}).join('')}
+    <tr style="font-weight:600"><td>Total</td><td class="num">${tot('n')}</td><td class="num">${tot('opriri')}</td><td class="num">${tot('qc_F1')}</td><td class="num">${tot('qc_F2')}</td><td class="num">${tot('qc_F3')}</td><td class="num">${n2(100*(tot('qc_F1')+tot('qc_F2')+tot('qc_F3'))/tot('n'))}</td><td class="num">${tot('fs_F1')}</td><td class="num">${tot('fs_F2')}</td><td class="num">${tot('fs_F3')}</td><td class="num">${n2(100*(tot('fs_F1')+tot('fs_F2')+tot('fs_F3'))/tot('n'))}</td><td></td><td></td></tr></tbody></table></div></section>
+  <section class="block"><div class="sec-h"><h2>De ce aceste reguli</h2></div><div class="in"><ul class="cl">
+    <li><b>F2 este cea mai frecventă corecție.</b> La fiecare metru, când se adaugă o tijă, penetrarea se oprește; la repornire f<sub>s</sub> scade cu circa 15–30 % și își revine în 5–6 cm, iar q<sub>c</sub> are o cădere de o citire. Efectul apare la aceeași adâncime relativă în toate cele ${META.nr} înregistrări și ține de procedeu, nu de teren.</li>
+    <li><b>F1</b> elimină citirile fără sens fizic: prima citire de la suprafață (q<sub>c</sub> = 0) și frecările negative de la refuz.</li>
+    <li><b>F3</b> corectează doar vârfuri de cel mult 3 cm. Zonele slabe sau tari mai groase de atât sunt păstrate, pentru că pot fi straturi subțiri reale.</li>
+    <li><b>Refuzul nu este valoare aberantă.</b> Creșterea rapidă a q<sub>c</sub> la baza sondajelor ${CPT.filter(t=>t.refuz).map(t=>t.id).join(', ')} rămâne în date și este marcată ca strat separat.</li>
+  </ul></div></section>`;
+}
+
+/* ---------- foto ---------- */
+function renderFoto(){
+  window._gal = {};
+  $('app').innerHTML = `<h1>Fotografii de teren</h1><p class="lead">Fotografiile primite din teren, pe puncte, și cele de pe drumul de acces. Eticheta fotografiată la fiecare punct conține poziția GPS și data.</p>
+  ${galHTML(D.acces,'Acces')}${CPT.map(t=>galHTML(t.poze,t.id)).join('')}`;
+}
+
+/* ---------- tabel ---------- */
+function rowsCSV(){
+  const h = ['ID','Data','Adancime_m','Refuz','Refuz_de_la_m','Lat_WGS84','Lon_WGS84','Est_Stereo70','Nord_Stereo70','Dist_plan_m','qc_med_MPa','qc_max_MPa','qc_max_brut_MPa','fs_med_kPa','Rf_med_pct','Ic_med','Zero_qc_kPa','Zero_fs_kPa','Incl_max_grade','Fisier','Operator'];
+  const r = CPT.map(t=>[t.id,t.data,t.adancime,t.refuz?'da':'nu',t.refuz_de_la??'',t.lat,t.lon,t.stereo70?.est??'',t.stereo70?.nord??'',t.plan?.dist??'',t.sumar.qc_med,t.sumar.qc_max,t.sumar.qc_max_brut,t.sumar.fs_med,t.sumar.Rf_med,t.sumar.Ic_med,Math.round(t.zero.qc_MPa*1000),Math.round(t.zero.fs_MPa*1000),t.incl_max,t.fisier,t.operator]);
+  return [h,...r];
+}
+function dlCSV(){
+  const txt = '﻿' + rowsCSV().map(r=>r.map(v=>typeof v==='number'?String(v).replace('.',','):`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download = 'fagarasu-nou-2026_centralizator-cpt.csv'; a.click();
+}
+function renderTable(){
+  $('app').innerHTML = `<h1>Centralizator CPT</h1>
+  <section class="block"><div class="sec-h"><h2>Penetrări executate</h2><span class="n">mediile nu includ zona de refuz</span><span class="sp"><button class="btn" onclick="dlCSV()">Descarcă CSV</button></span></div><div class="scroll"><table class="tbl">
+    <thead><tr><th>CPT</th><th>Data</th><th class="num">Adâncime [m]</th><th>Oprire</th><th class="num">Lat</th><th class="num">Lon</th><th class="num">Est S70</th><th class="num">Nord S70</th><th class="num">Față de plan [m]</th><th class="num">q<sub>c</sub> med</th><th class="num">q<sub>c</sub> max brut</th><th class="num">f<sub>s</sub> med</th><th class="num">R<sub>f</sub> %</th><th class="num">I<sub>c</sub></th><th class="num">Zero q<sub>c</sub> [kPa]</th></tr></thead>
+    <tbody>${CPT.map(t=>`<tr><td><a href="#/cpt/${t.id}"><b>${t.id}</b></a></td><td>${fmtDate(t.data)}</td><td class="num">${n2(t.adancime)}</td><td>${t.refuz?'refuz':'fără refuz'}</td><td class="num">${nf(t.lat,6)}</td><td class="num">${nf(t.lon,6)}</td><td class="num">${t.stereo70?nf(t.stereo70.est,1):'–'}</td><td class="num">${t.stereo70?nf(t.stereo70.nord,1):'–'}</td><td class="num">${t.plan?n1(t.plan.dist):'–'}</td><td class="num">${n2(t.sumar.qc_med)}</td><td class="num">${n2(t.sumar.qc_max_brut)}</td><td class="num">${n1(t.sumar.fs_med)}</td><td class="num">${n2(t.sumar.Rf_med)}</td><td class="num">${n2(t.sumar.Ic_med)}</td><td class="num">${n0(t.zero.qc_MPa*1000)}</td></tr>`).join('')}
+    <tr style="font-weight:600"><td>Total</td><td></td><td class="num">${n2(META.ml)}</td><td colspan="12"></td></tr></tbody></table></div></section>
+  <section class="block"><div class="sec-h"><h2>Fișiere de date</h2><span class="n">CSV cu separator „;” și virgulă zecimală</span></div><div class="scroll"><table class="tbl">
+    <thead><tr><th>CPT</th><th>Date prelucrate (pas 1 cm: brut, cod filtru, filtrat, R<sub>f</sub>, I<sub>c</sub>, SBTn, γ, σ<sub>v0</sub>)</th><th>Straturi SBTn</th></tr></thead>
+    <tbody>${CPT.map(t=>`<tr><td><b>${t.id}</b></td><td><a href="csv/${t.id}_prelucrat.csv" download>${t.id}_prelucrat.csv</a></td><td><a href="csv/${t.id}_straturi.csv" download>${t.id}_straturi.csv</a></td></tr>`).join('')}</tbody></table></div></section>
+  <section class="block"><div class="sec-h"><h2>Documente</h2></div>${docsHTML()}</section>`;
+}
+
+/* ---------- documente ---------- */
+function docsHTML(){
+  const d=[
+    ['PDF','#B23A3A','docs/fagarasu-nou-2026_raport-cpet-it.pdf','Raport CPeT-IT','5 CPT: profile, SBT / SBTn, parametri estimați, secțiunea geotehnică pe fiecare CPT · 80 pagini'],
+    ['XLSX','#2E7D57','docs/fagarasu-nou-2026_cpt-date-brute-si-filtrate.xlsx','Date CPT brute și filtrate (Excel)','centralizator cu coordonate, o foaie pe CPT (brut, cod filtru, filtrat, R<sub>f</sub>), regulile de filtrare'],
+    ['JSON','#0069B4','strat.json','Stratificația interpretată','straturi pe CPT, statistici, secțiune, comparația cu Dăeni'],
+  ];
+  return `<div class="docs">${d.map(([t,c,h,b,s])=>`<a class="doc" href="${h}" target="_blank" download><span class="ic" style="background:${c}">${t}</span><span><b>${b}</b><small>${s}</small></span></a>`).join('')}</div>`;
+}
+
+/* ---------- stratificație (strat.json) ---------- */
+let S=null, mapD=null, mapS=null;
+const loadStrat = () => S ? Promise.resolve(S) : fetch('strat.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>S=j);
+const LD = cod => S.straturi_def.find(d=>d.cod===cod);
+const CONS_RO = {curgator:'curgător',moale:'moale',consistent:'consistent',vartos:'vârtos',tare:'tare'};
+const CONS_COL = {curgator:'#B23A3A',moale:'#E0895A',consistent:'#E9C46A',vartos:'#7FA36B',tare:'#3E6B52'};
+function consBar(o){
+  if(!o || !Object.keys(o).length) return '–';
+  return `<div class="cbar">${Object.entries(o).map(([k,v])=>`<i style="flex:${v};background:${CONS_COL[k]}" title="${CONS_RO[k]} ${nf(v,1)} %"></i>`).join('')}</div>
+    <small class="cbl">${Object.entries(o).filter(([k,v])=>v>=3).map(([k,v])=>`${CONS_RO[k]} ${n0(v)} %`).join(' · ')}</small>`;
+}
+const sw = c => `<span class="sw" style="background:${c}"></span>`;
+const fmtNr = v => v==null ? '–' : nf(v,1);
+
+function sectionSVG(F){
+  const P=S.sectiune.puncte, T=Object.fromEntries(S.teste.map(t=>[t.id,t])), ter=S.sectiune.teren, L=S.sectiune.lungime;
+  const W=1180, ml=64, mr=70, mt=40, mb=52, pw=W-ml-mr;
+  const zTop=Math.ceil((Math.max(...ter.map(p=>p[1]))+2.5)/5)*5;
+  const zBot=Math.floor((Math.min(...S.teste.map(t=>t.cota-t.adancime))-5)/5)*5;
+  const pz=14, H=(zTop-zBot)*pz;
+  const X=x=>ml+x/L*pw, Y=z=>mt+(zTop-z)*pz;
+  const lin=(xa,va,x)=>{ for(let i=1;i<xa.length;i++) if(x<=xa[i]+1e-9){ const t=(x-xa[i-1])/((xa[i]-xa[i-1])||1); return va[i-1]+(va[i]-va[i-1])*t; } return va[va.length-1]; };
+  const gx=ter.map(p=>p[0]), gz=ter.map(p=>p[1]);
+  const ground=x=>lin(gx,gz,x);
+  const xs=P.map(p=>p.x);
+  const dep=(t,cod,end)=>{ const s=t.straturi.find(s=>s.cod===cod); return s?s[end]:null; };
+  const d1=P.map(p=>dep(T[p.id],1,'pana_la'));
+  const dR=P.map(p=>{const t=T[p.id]; return t.sist_adancime ?? t.adancime;});   // acoperișul rocii sau baza sondajului
+  const t3=P.map(p=>{const s=T[p.id].straturi.find(s=>s.cod===3); return s?s.gros:0;});
+  const x12=P.find(p=>T[p.id].sist_adancime!=null).x, xEnd=L;
+  const N=300, samp=[...Array(N+1)].map((_,k)=>k*L/N);
+  const poly=(top,bot,a=0,b=L)=>{ const xx=samp.filter(x=>x>=a-1e-6&&x<=b+1e-6); if(xx[0]>a) xx.unshift(a); if(xx[xx.length-1]<b) xx.push(b);
+    return xx.map(x=>`${X(x).toFixed(1)},${Y(top(x)).toFixed(1)}`).concat(xx.slice().reverse().map(x=>`${X(x).toFixed(1)},${Y(bot(x)).toFixed(1)}`)).join(' '); };
+  const z1=x=>ground(x)-lin(xs,d1,x), zR=x=>ground(x)-lin(xs,dR,x), z3=x=>zR(x)+lin(xs,t3,x);
+  let g=`<svg viewBox="0 0 ${W} ${H+mt+mb}" class="sect" role="img" aria-label="Secțiune geotehnică interpretată prin CPT-2, CPT-7, CPT-12, CPT-14, CPT-16">
+  <defs><pattern id="hU" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F3F5F7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#C9D1D9" stroke-width="2"/></pattern>
+  <pattern id="hR" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="${LD(4).culoare}"/><path d="M0 3h14M3 3v4M10 7v3M0 7h14" stroke="#4A6847" stroke-width="1" fill="none"/></pattern>
+  <pattern id="hL" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${LD(2).culoare}"/><circle cx="3" cy="3" r=".9" fill="#A8854E"/><circle cx="8" cy="7.5" r=".9" fill="#A8854E"/></pattern></defs>`;
+  for(let z=zBot; z<=zTop; z+=5){ g+=`<line x1="${ml}" y1="${Y(z)}" x2="${ml+pw}" y2="${Y(z)}" stroke="#EDF0F3"/><text x="${ml-8}" y="${Y(z)+4}" text-anchor="end">${z}</text>`; }
+  for(let x=0; x<=L; x+=50){ g+=`<line x1="${X(x)}" y1="${mt+H}" x2="${X(x)}" y2="${mt+H+5}" stroke="#9AA5B1"/><text x="${X(x)}" y="${mt+H+18}" text-anchor="middle">${x}</text>`; }
+  g+=`<text x="16" y="${mt+H/2}" transform="rotate(-90 16 ${mt+H/2})" text-anchor="middle">Cotă [m] (EU-DEM, aprox.)</text>
+      <text x="${ml+pw/2}" y="${mt+H+40}" text-anchor="middle">Distanță în lungul secțiunii [m] · exagerare verticală ≈ ${n0(pz/(pw/L))}×</text>`;
+  // zone
+  g+=`<polygon points="${poly(zR,()=>zBot,0,x12)}" fill="url(#hU)"/>`;
+  g+=`<polygon points="${poly(zR,()=>zBot,x12,xEnd)}" fill="url(#hR)" stroke="#3E5E3B" stroke-width=".8"/>`;
+  g+=`<polygon points="${poly(z1,z3)}" fill="url(#hL)"/>`;
+  g+=`<polygon points="${poly(z3,zR)}" fill="${LD(3).culoare}"/>`;
+  g+=`<polygon points="${poly(ground,z1)}" fill="${LD(1).culoare}"/>`;
+  g+=`<polyline points="${samp.map(x=>`${X(x).toFixed(1)},${Y(ground(x)).toFixed(1)}`).join(' ')}" fill="none" stroke="#5B4A2E" stroke-width="1.8"/>`;
+  g+=`<polyline points="${samp.filter(x=>x>=x12).map(x=>`${X(x).toFixed(1)},${Y(zR(x)).toFixed(1)}`).join(' ')}" fill="none" stroke="#2F4A2D" stroke-width="1.6"/>`;
+  g+=`<polyline points="${samp.filter(x=>x<=x12).map(x=>`${X(x).toFixed(1)},${Y(zR(x)).toFixed(1)}`).join(' ')}" fill="none" stroke="#7B8794" stroke-width="1" stroke-dasharray="5 4"/>`;
+  // etichete zone
+  const lab=(x,z,t,c='#1B2430')=>`<text x="${X(x)}" y="${Y(z)}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:${c};paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px">${t}</text>`;
+  const xm=(P[0].x+P[1].x)/2;
+  g+=lab(xm,(z1(xm)+zR(xm))/2,'2 – loess plastic vârtos');
+  g+=lab((x12+P[3].x)/2+10,zR((x12+P[3].x)/2+10)-4,'4 – șist verde alterat (refuz)','#fff').replace('stroke:rgba(255,255,255,.75)','stroke:rgba(30,50,30,.6)');
+  g+=lab((P[1].x+x12)/2,zR((P[1].x+x12)/2)-3.2,'neinvestigat – roca sub baza CPT-2 / CPT-7','#4A5560');
+  // CPT: coloană + qc
+  const QW=46, qmax=10;
+  P.forEach(p=>{ const t=T[p.id], x0=X(p.x), y0=Y(t.cota);
+    t.straturi.forEach(s=>{ const ya=Y(t.cota-s.de_la), yb=Y(t.cota-s.pana_la); g+=`<rect x="${x0-6}" y="${ya}" width="12" height="${Math.max(yb-ya,1.5)}" fill="${LD(s.cod).culoare}" stroke="#1B2430" stroke-width=".7"/>`; });
+    const f=F && F.teste.find(o=>o.id===p.id);
+    if(f){ let d='', pen=false; const right = p.x>L*0.9 ? -1 : 1;
+      for(let i=0;i<f.z.length;i+=3){ const q=f.qc[i]; if(q==null){pen=false;continue;} d+=(pen?'L':'M')+(x0+right*(8+Math.min(q,qmax)/qmax*QW)).toFixed(1)+' '+Y(t.cota-f.z[i]).toFixed(1); pen=true; }
+      g+=`<line x1="${x0+right*8}" y1="${y0}" x2="${x0+right*8}" y2="${Y(t.cota-t.adancime)}" stroke="#C5CDD5" stroke-width=".6"/><line x1="${x0+right*(8+QW/2)}" y1="${y0}" x2="${x0+right*(8+QW/2)}" y2="${Y(t.cota-t.adancime)}" stroke="#E3E7EB" stroke-width=".6" stroke-dasharray="2 2"/>`;
+      g+=`<path d="${d}" fill="none" stroke="#0A2F4F" stroke-width="1"/>`; }
+    g+=`<text x="${x0}" y="${y0-22}" text-anchor="middle" class="tt">${p.id}</text><text x="${x0}" y="${y0-9}" text-anchor="middle" style="font-size:10.5px">≈ ${nf(t.cota,1)} m</text>`;
+    g+=`<text x="${x0}" y="${Y(t.cota-t.adancime)+15}" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:#1B2430;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:3.5px">${n2(t.adancime)} m${t.refuz?' · refuz':''}</text>`;
+  });
+  return g+'</svg>';
+}
+
+function renderStrat(){
+  $('app').innerHTML = `<h1>Stratificație interpretată</h1><p>Se încarcă…</p>`;
+  Promise.all([loadStrat(), loadFull()]).then(([S,F])=>{
+    const sin = c => S.sinteza.find(s=>s.cod===c), d=S.daeni;
+    const ts = S.teste.filter(t=>t.sist_adancime!=null);
+    $('app').innerHTML = `
+    <h1>Stratificație interpretată</h1>
+    <p class="lead">Straturile geotehnice de mai jos sunt cele introduse în CPeT-IT (secțiunea geotehnică din <a href="docs/fagarasu-nou-2026_raport-cpet-it.pdf" target="_blank">raportul CPeT-IT</a>), alese pe profilele q<sub>c</sub> / f<sub>s</sub> / I<sub>c</sub> filtrate și citite împreună cu forajele de la Dăeni (același context: praf argilos loessoid peste șisturi verzi). Pe amplasament nu există foraje sau probe de laborator: consistența este estimată din CPT.</p>
+    <div class="kpis">
+      <div class="kpi"><b>${n2(Math.min(...S.teste.map(t=>dep1(t))))} – ${n2(Math.max(...S.teste.map(t=>dep1(t))))} m</b><span>loess afânat la suprafață (strat 1)</span></div>
+      <div class="kpi"><b>${n2(sin(2).qc_med)} MPa</b><span>q<sub>c</sub> mediu în loessul vârtos (strat 2), CV ${n0(sin(2).qc_cv*100)} %</span></div>
+      <div class="kpi"><b>${ts.map(t=>nf(t.sist_adancime,1)).join(' · ')} m</b><span>refuz pe șist verde (${ts.map(t=>t.id).join(', ')})</span></div>
+      <div class="kpi"><b>${nf(Math.min(...ts.map(t=>t.sist_cota)),1)} – ${nf(Math.max(...ts.map(t=>t.sist_cota)),1)} m</b><span>cota acoperișului rocii (aprox.)</span></div>
+    </div>
+    <section class="block"><div class="sec-h"><h2>Secțiune geotehnică</h2><span class="n">CPT-2 → CPT-7 → CPT-12 → CPT-14 → CPT-16 · ${n0(S.sectiune.lungime)} m · lângă fiecare coloană: q<sub>c</sub> filtrat (0–10 MPa)</span></div>
+      <div class="scroll"><div style="min-width:940px;padding:6px 10px 0">${sectionSVG(F)}</div></div>
+      <div class="legend">${S.straturi_def.map(l=>`<span>${sw(l.culoare)}${l.cod} – ${esc(l.scurt)}</span>`).join('')}<span><em style="background:repeating-linear-gradient(45deg,#F3F5F7 0 3px,#C9D1D9 3px 5px)"></em>neinvestigat</span></div>
+      <div class="in" style="color:var(--ink-2);font-size:13.5px;padding-top:0">Între sondaje limitele sunt interpolate liniar, în adâncime sub teren. Cotele sunt din modelul EU-DEM 25 m (±2–3 m), nu din nivelment; secțiunea arată forma, nu cote de proiectare. Acoperișul rocii este cunoscut doar la CPT-12, CPT-14 și CPT-16; la CPT-2 și CPT-7 roca este sub ${nf(S.teste.find(t=>t.id==='CPT-2').baza_cota,1)} m, respectiv ${nf(S.teste.find(t=>t.id==='CPT-7').baza_cota,1)} m.</div>
+    </section>
+    <section class="block"><div class="sec-h"><h2>Straturi geotehnice</h2><span class="n">sinteză pe amplasament · valori filtrate</span></div><div class="scroll"><table class="tbl">
+        <thead><tr><th>Strat</th><th>Prezent în</th><th class="num">Grosime [m]</th><th class="num">q<sub>c</sub> med ± σ [MPa]</th><th class="num">q<sub>c</sub> p10–p90</th><th class="num">f<sub>s</sub> [kPa]</th><th class="num">R<sub>f</sub> [%]</th><th class="num">I<sub>c</sub></th><th class="num">γ [kN/m³]</th><th>Consistență (Begemann rev. 2)</th></tr></thead>
+        <tbody>${S.sinteza.map(s=>{const l=LD(s.cod); return `<tr><td style="min-width:230px">${sw(l.culoare)}<b>${l.cod} – ${esc(l.scurt)}</b><br><small style="color:var(--ink-3)">${esc(l.nume)}</small></td><td>${s.n_cpt} din ${S.teste.length}</td><td class="num">${n2(s.gros_min)} – ${n2(s.gros_max)}</td>
+          ${s.cod===4?`<td class="num" colspan="6" style="text-align:left;font-family:var(--sans)">refuz: q<sub>c</sub> crește până la ${refQ()} MPa pe ultimii ${n0(s.gros_min*100)}–${n0(s.gros_max*100)} cm</td><td>–</td>`:`<td class="num">${n2(s.qc_med)} ± ${n2(s.qc_sd)}</td><td class="num">${n2(s.qc_p10)} – ${n2(s.qc_p90)}</td><td class="num">${n1(s.fs_med)}</td><td class="num">${n2(s.Rf_med)}</td><td class="num">${n2(s.Ic_med)}</td><td class="num">${n1(s.gamma_med)}</td><td style="min-width:170px">${consBar(s.beg_cons)}</td>`}</tr>`}).join('')}</tbody></table></div>
+        <div class="in" style="color:var(--ink-2);font-size:13.5px">Statistici pe toate citirile (pas 1 cm) din strat; zona de refuz nu intră în mediile stratului de deasupra. γ estimat din CPT (Robertson & Cabal 2010). Consistența = încadrarea fiecărei citiri (R<sub>f</sub>, q<sub>c</sub>) pe ${esc(S.meta.begemann)}.</div></section>
+    <div class="grid2"><div>
+      <section class="block"><div class="sec-h"><h2>Pe fiecare CPT</h2></div><div class="scroll"><table class="tbl">
+        <thead><tr><th>CPT</th><th>Strat</th><th>Interval [m]</th><th class="num">Cote [m]</th><th class="num">q<sub>c</sub> med (min–max)</th><th class="num">f<sub>s</sub></th><th class="num">R<sub>f</sub></th><th class="num">I<sub>c</sub></th><th>Consistență</th></tr></thead>
+        <tbody>${S.teste.map(t=>t.straturi.map((s,k)=>`<tr${k===0?' class="first"':''}>${k===0?`<td rowspan="${t.straturi.length}"><a href="#/cpt/${t.id}"><b>${t.id}</b></a><br><small style="color:var(--ink-3)">teren ≈ ${nf(t.cota,1)} m</small></td>`:''}
+          <td>${sw(LD(s.cod).culoare)}${s.cod}</td><td class="mono">${n2(s.de_la)} – ${n2(s.pana_la)}</td><td class="num">${nf(t.cota-s.de_la,1)} – ${nf(t.cota-s.pana_la,1)}</td>
+          <td class="num">${n2(s.qc_med)} (${n2(s.qc_min)}–${n2(s.qc_max)})</td><td class="num">${n1(s.fs_med)}</td><td class="num">${n2(s.Rf_med)}</td><td class="num">${n2(s.Ic_med)}</td><td style="min-width:150px">${s.cod===4?'refuz':consBar(s.beg_cons)}</td></tr>`).join('')).join('')}</tbody></table></div></section>
+    </div><div>
+      <section class="block"><div class="sec-h"><h3>Traseul secțiunii</h3></div><div id="mapS" style="height:300px"></div></section>
+      <section class="block"><div class="sec-h"><h3>Cum se citește</h3></div><div class="in"><ul class="cl">
+        <li><b>Strat 1</b> (${n2(sin(1).gros_min)}–${n2(sin(1).gros_max)} m): q<sub>c</sub> în jur de ${n1(sin(1).qc_med)} MPa, cu solul vegetal inclus. Loess uscat, afânat – posibil sensibil la umezire; se verifică în laborator dacă proiectul fundează aici.</li>
+        <li><b>Strat 2</b> este stratul principal: q<sub>c</sub> ${n2(sin(2).qc_p10)}–${n2(sin(2).qc_p90)} MPa, R<sub>f</sub> ≈ ${n1(sin(2).Rf_med)} %, I<sub>c</sub> ≈ ${n2(sin(2).Ic_med)}; ${n0(sin(2).beg_cons.vartos)} % din citiri cad în zona „vârtos” a diagramei Begemann rev. 2. La CPT-2, q<sub>c</sub> crește sub circa 7,5 m (de la ≈ 2,4 la ≈ 3,5 MPa) fără schimbare de comportament.</li>
+        <li><b>Strat 3</b> apare doar deasupra rocii, la CPT-12 și CPT-16 (${n2(sin(3).gros_min)}–${n2(sin(3).gros_max)} m): q<sub>c</sub> scade la ≈ ${n1(sin(3).qc_med)} MPa. Îl interpretăm ca loess umezit la contactul cu roca, mai puțin permeabilă; la limita consistent / vârtos.</li>
+        <li><b>Strat 4</b>: refuz pe șist verde alterat la ${ts.map(t=>`${t.id} ${nf(t.sist_adancime,2)} m`).join(', ')}. Acoperișul rocii coboară ≈ ${nf(Math.max(...ts.map(t=>t.sist_cota))-Math.min(...ts.map(t=>t.sist_cota)),0)} m între CPT-14 și CPT-12 (≈ ${n0(S.sectiune.puncte[3].x-S.sectiune.puncte[2].x)} m în plan).</li>
+        <li><b>Apa subterană</b> nu a fost măsurată; profilele nu arată un nivel în adâncimea investigată.</li>
+      </ul></div></section>
+    </div></div>
+
+    <section class="block" id="daeni"><div class="sec-h"><h2>Comparație cu Dăeni</h2><span class="n">${d.n_foraje} foraje × 30 m și ${d.n_foraje} CPT, parc eolian Dăeni, la ${nf(d.dist_min,1)}–${nf(d.dist_max,1)} km · <a href="https://geotechnicsinfo.github.io/rport-daeni-boti/" target="_blank">raportul Dăeni</a></span></div>
+      <div class="grid2" style="padding:16px 18px;gap:18px"><div>
+        <h3 style="margin-bottom:8px">Loessul în CPT</h3>
+        <div class="scroll"><table class="tbl"><thead><tr><th></th><th class="num">Citiri</th><th class="num">q<sub>c</sub> median [MPa]</th><th class="num">q<sub>c</sub> p10–p90</th><th class="num">R<sub>f</sub> [%]</th><th class="num">I<sub>c</sub></th></tr></thead><tbody>
+          <tr><td><b>Făgărașu Nou</b> – ${esc(d.fn_loess.interval)}</td><td class="num">${d.fn_loess.n.toLocaleString('ro-RO')}</td><td class="num">${n2(d.fn_loess.qc_med)}</td><td class="num">${n2(d.fn_loess.qc_p10)} – ${n2(d.fn_loess.qc_p90)}</td><td class="num">${n2(d.fn_loess.Rf_med)}</td><td class="num">${n2(d.fn_loess.Ic_med)}</td></tr>
+          <tr><td><b>Dăeni</b> – ${esc(d.loess_cpt.interval)}</td><td class="num">${d.loess_cpt.n.toLocaleString('ro-RO')}</td><td class="num">${n2(d.loess_cpt.qc_med)}</td><td class="num">${n2(d.loess_cpt.qc_p10)} – ${n2(d.loess_cpt.qc_p90)}</td><td class="num">${n2(d.loess_cpt.Rf_med)}</td><td class="num">${n2(d.loess_cpt.Ic_med)}</td></tr></tbody></table></div>
+        <ul class="cl" style="margin-top:12px">
+          <li><b>Aceeași semnătură:</b> R<sub>f</sub> ≈ 5 % și I<sub>c</sub> ≈ 2,9 în ambele amplasamente, cu același con (S10-CFI.2030). La Făgărașu Nou q<sub>c</sub> este puțin mai mic și mai uniform.</li>
+          <li><b>Consistența:</b> la Dăeni, fișele de foraj (GEO-TECH) descriu același praf loessoid gălbui mai ales „consistent” – „consistent / vârtos”. Încadrarea „vârtos” de aici vine din diagrama Begemann rev. 2 și trebuie confirmată cu laborator dacă proiectul se bazează pe ea.</li>
+          <li><b>Roca:</b> la Dăeni, ${d.n_sist} din ${d.n_foraje} foraje s-au oprit în șist verde, la ${nf(Math.min(...d.foraje_sist.filter(f=>f.sist!=null).map(f=>f.sist)),1)}–${nf(Math.max(...d.foraje_sist.filter(f=>f.sist!=null).map(f=>f.sist)),1)} m; cel mai apropiat, WT9 (${nf(d.foraje_sist.find(f=>f.id==='WT9').dist_km,1)} km), la ${nf(d.foraje_sist.find(f=>f.id==='WT9').sist,1)} m. La Făgărașu Nou roca e mai aproape de suprafață: 3 din 5 CPT au dat refuz la 6,5–12,4 m.</li>
+        </ul>
+      </div><div><div id="mapD" style="height:420px;border-radius:6px"></div>
+        <div class="legend" style="padding:8px 0 0"><span><em style="background:#F28C00"></em>CPT Făgărașu Nou</span><span><em style="background:#5E7F5A"></em>foraj Dăeni oprit în șist</span><span><em style="background:#C9A46B"></em>foraj Dăeni cu fragmente de șist</span><span><em style="background:#9AA5B1"></em>alte foraje Dăeni</span></div></div></div>
+      <div style="padding:0 18px 16px">
+        <h3 style="margin:4px 0 8px">Foraje Dăeni cu șist verde</h3>
+        <div class="scroll"><table class="tbl"><thead><tr><th>Foraj</th><th class="num">Distanță [km]</th><th class="num">Cotă teren [m]</th><th class="num">Fragmente de șist de la [m]</th><th class="num">Șist verde de la [m]</th><th class="num">Cota rocii [m]</th><th class="num">Adâncime foraj [m]</th></tr></thead>
+          <tbody>${d.foraje_sist.map(f=>`<tr><td><b>${f.id}</b></td><td class="num">${nf(f.dist_km,1)}</td><td class="num">${nf(f.cota,1)}</td><td class="num">${f.frag!=null?nf(f.frag,1):'–'}</td><td class="num">${f.sist!=null?nf(f.sist,1):'–'}</td><td class="num">${f.sist_cota!=null?nf(f.sist_cota,1):'–'}</td><td class="num">${nf(f.H,1)}</td></tr>`).join('')}</tbody></table></div>
+        <p style="color:var(--ink-3);font-size:13px;margin:8px 0 0">Sursa: ${esc(d.sursa)} – stratificația din fișele de foraj GEO-TECH SRL, transcrisă 1:1. Cotele de la Dăeni sunt cele din fișe; cele de la Făgărașu Nou sunt din EU-DEM.</p>
+      </div>
+    </section>`;
+    try{ initStratMaps(); }catch(e){ console.error(e); }
+  });
+}
+function refQ(){ const v=S.teste.map(t=>t.straturi.find(s=>s.cod===4)).filter(Boolean).map(s=>s.qc_max); return `${n0(Math.min(...v))}–${n0(Math.max(...v))}`; }
+function dep1(t){ return t.straturi.find(s=>s.cod===1).pana_la; }
+function initStratMaps(){
+  if(!window.L) return;
+  if(mapS){ mapS.remove(); mapS=null; } if(mapD){ mapD.remove(); mapD=null; }
+  const sat = () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'});
+  mapS = L.map('mapS',{scrollWheelZoom:false}); sat().addTo(mapS);
+  const pts = S.sectiune.ordine.map(id=>{const t=S.teste.find(o=>o.id===id); return [t.lat,t.lon];});
+  L.polyline(pts,{color:'#F28C00',weight:3}).addTo(mapS);
+  S.teste.forEach(t=>L.circleMarker([t.lat,t.lon],{radius:7,color:'#fff',weight:2,fillColor:t.sist_adancime!=null?'#5E7F5A':'#0069B4',fillOpacity:1}).addTo(mapS).bindTooltip(t.id,{permanent:true,direction:'right',className:'lbl'}));
+  mapS.fitBounds(L.latLngBounds(pts).pad(0.3));
+  mapD = L.map('mapD',{scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(mapD);
+  const all=[...S.daeni.foraje_apropiate];
+  const DF = S.daeni.foraje_all || [];
+  (DF.length?DF:S.daeni.foraje_sist.concat(S.daeni.foraje_apropiate)).forEach(f=>{
+    const c = f.sist!=null ? '#5E7F5A' : (f.frag!=null ? '#C9A46B' : '#9AA5B1');
+    L.circleMarker([f.lat,f.lon],{radius:f.sist!=null?7:5,color:'#fff',weight:1.5,fillColor:c,fillOpacity:1}).addTo(mapD)
+      .bindTooltip(`${f.id}${f.sist!=null?` · șist de la ${nf(f.sist,1)} m`:(f.frag!=null?` · fragmente de la ${nf(f.frag,1)} m`:'')}`);
+  });
+  S.teste.forEach(t=>L.circleMarker([t.lat,t.lon],{radius:6,color:'#fff',weight:1.5,fillColor:'#F28C00',fillOpacity:1}).addTo(mapD));
+  L.marker([S.teste[2].lat,S.teste[2].lon],{opacity:0}).addTo(mapD).bindTooltip('Făgărașu Nou – CPT',{permanent:true,direction:'top',offset:[0,-10],className:'lbl'});
+  const b = L.latLngBounds((DF.length?DF:S.daeni.foraje_sist.concat(S.daeni.foraje_apropiate)).map(f=>[f.lat,f.lon]).concat(S.teste.map(t=>[t.lat,t.lon])));
+  mapD.fitBounds(b.pad(0.08));
+}
+
+/* ---------- lightbox + router ---------- */
+function openLB(key,k){ LB={imgs:window._gal[key],k}; showLB(); $('lb').classList.add('open'); }
+function showLB(){ const it=LB.imgs[LB.k]; $('lb-img').src=it.src; $('lb-cap').textContent=`${it.cap} (${LB.k+1}/${LB.imgs.length})`; }
+function stepLB(d){ LB.k=(LB.k+d+LB.imgs.length)%LB.imgs.length; showLB(); }
+function closeLB(){ $('lb').classList.remove('open'); }
+document.addEventListener('keydown',e=>{ if(!$('lb').classList.contains('open')) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') stepLB(-1); if(e.key==='ArrowRight') stepLB(1); });
+$('lb').addEventListener('click',e=>{ if(e.target.id==='lb') closeLB(); });
+
+function route(){
+  const h = location.hash.replace(/^#/,'') || '/';
+  if(map && h!=='/'){ map.remove(); map=null; }
+  if(h!=='/strat'){ if(mapS){ mapS.remove(); mapS=null; } if(mapD){ mapD.remove(); mapD=null; } }
+  let nav = '/';
+  if(h.startsWith('/cpt/')){ nav='/cpt'; renderDetail(decodeURIComponent(h.slice(5))); }
+  else if(h==='/cpt'){ nav='/cpt'; renderList(); }
+  else if(h==='/strat'){ nav=h; renderStrat(); }
+  else if(h==='/filtrare'){ nav=h; renderFilter(); }
+  else if(h==='/foto'){ nav=h; renderFoto(); }
+  else if(h==='/tabel'){ nav=h; renderTable(); }
+  else renderHome();
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+  window.scrollTo(0,0);
+}
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  D=d; CPT=d.teste; META=d.meta;
+  $('foot').innerHTML = `<div class="firm"><img src="assets/logo_bbcgeotechnic.png" alt="BBCGEOTECHNIC"><span><b>BBCGEOTECHNIC</b> · Soil Doctors · Str. Paroseni nr. 71A, Sector 2, București · <a href="https://www.geotechnic.ro" target="_blank">www.geotechnic.ro</a><br>Beneficiar: GEO-TECH SRL Gheorgheni · operator CPT: ing. Oana Boți. Date generate la ${fmtDate(META.generat)} din fișierele brute Geo-Explorer; prelucrare orientativă, cu ipotezele declarate în pagina de sinteză.</span></div>`;
+  window.addEventListener('hashchange',route); route();
+}).catch(e=>{ $('app').innerHTML = `<p class="note">Datele nu au putut fi încărcate (${esc(e.message)}). Pagina trebuie deschisă printr-un server web, nu direct din fișier.</p>`; });
+</script>
+</body>
+</html>
