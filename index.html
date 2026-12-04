@@ -123,7 +123,6 @@ tr.first td{border-top:2px solid var(--line)}
     <a href="#/" data-nav="/">Sinteză</a>
     <a href="#/strat" data-nav="/strat">Stratificație</a>
     <a href="#/cpt" data-nav="/cpt">CPT</a>
-    <a href="#/filtrare" data-nav="/filtrare">Filtrare</a>
     <a href="#/foto" data-nav="/foto">Foto</a>
     <a href="#/tabel" data-nav="/tabel">Tabel</a>
   </nav>
@@ -188,7 +187,7 @@ function renderHome(){
     <div class="kv"><span>Echipament</span><b>${esc(META.echipament)}</b></div>
     <div class="kv"><span>Operator</span><b>${esc([...new Set(CPT.map(t=>t.operator))].join(', '))}</b></div>
     <div class="kv"><span>Ipoteze</span><b>${esc(META.ipoteze)}</b></div>
-    <div class="kv"><span>Filtrarea valorilor aberante</span><b><a href="#/filtrare">regulile F1–F3 și numărul de citiri modificate</a></b></div>
+    <div class="kv"><span>Filtrarea valorilor aberante</span><b>citirile imposibile, căderile de la adăugarea tijelor și vârfurile izolate de 1–3 cm sunt corectate; datele brute rămân în CSV și în Excel</b></div>
   </div></section>`;
   try{ initMap(); }catch(e){ $('map').innerHTML='<p class="in">Harta nu a putut fi încărcată.</p>'; }
 }
@@ -323,7 +322,7 @@ function renderDetail(id){
         <div class="kv"><span>q<sub>c</sub> mediu / maxim${t.refuz?' (fără zona de refuz)':''}</span><b>${n2(t.sumar.qc_med)} / ${n2(t.sumar.qc_max)} MPa</b></div>
         <div class="kv"><span>R<sub>f</sub> mediu · I<sub>c</sub> mediu</span><b>${n2(t.sumar.Rf_med)} % · ${n2(t.sumar.Ic_med)}</b></div>
       </div></section>
-      <section class="block"><div class="sec-h"><h3>Filtrare</h3><span class="n"><a href="#/filtrare">reguli</a></span></div><div class="in">
+      <section class="block"><div class="sec-h"><h3>Filtrare</h3></div><div class="in">
         <div class="kv"><span>Citiri în total</span><b>${f.n}</b></div>
         <div class="kv"><span>Opriri pentru adăugarea tijei</span><b>${f.opriri}</b></div>
         <div class="kv"><span>q<sub>c</sub> modificat (F1 / F2 / F3)</span><b>${f.qc_F1} / ${f.qc_F2} / ${f.qc_F3} · ${n2(f.qc_pct)} %</b></div>
@@ -345,26 +344,6 @@ function renderDetail(id){
     CPT.forEach(o => L.circleMarker([o.lat,o.lon],{radius:o.id===t.id?8:5,color:'#fff',weight:2,fillColor:o.id===t.id?'#F28C00':'#0069B4',fillOpacity:1}).addTo(m2).bindTooltip(o.id));
     if(t.plan) L.circleMarker([t.plan.lat,t.plan.lon],{radius:4,color:'#fff',weight:1.5,fillColor:'#7B8794',fillOpacity:.9}).addTo(m2).bindTooltip(t.id+' – plan');
   });
-}
-
-/* ---------- filtrare ---------- */
-function renderFilter(){
-  const tot = k => CPT.reduce((s,t)=>s+t.filtru[k],0);
-  $('app').innerHTML = `<h1>Filtrarea valorilor aberante</h1>
-  <p class="lead">Regulile de mai jos se aplică identic pe toate penetrările. Înregistrarea brută rămâne neschimbată: este desenată cu gri în fiecare profil și se află, alături de valorile filtrate și de codul filtrului pe fiecare citire, în fișierele CSV.</p>
-  <section class="block"><div class="sec-h"><h2>Reguli</h2></div><div class="scroll"><table class="tbl"><thead><tr><th>Cod</th><th>Ce se caută</th><th>Regulă</th><th>Ce se face</th></tr></thead>
-    <tbody>${META.filtru.map(f=>`<tr><td><b>${f.cod}</b></td><td>${esc(f.nume)}</td><td>${esc(f.regula)}</td><td>${esc(f.actiune)}</td></tr>`).join('')}</tbody></table></div>
-    <div class="in" style="color:var(--ink-2)">${esc(META.filtru_nota)}</div></section>
-  <section class="block"><div class="sec-h"><h2>Citiri modificate</h2><span class="n">număr de citiri (pas 1 cm)</span></div><div class="scroll"><table class="tbl">
-    <thead><tr><th>CPT</th><th class="num">Citiri</th><th class="num">Opriri tijă</th><th class="num">q<sub>c</sub> F1</th><th class="num">q<sub>c</sub> F2</th><th class="num">q<sub>c</sub> F3</th><th class="num">q<sub>c</sub> %</th><th class="num">f<sub>s</sub> F1</th><th class="num">f<sub>s</sub> F2</th><th class="num">f<sub>s</sub> F3</th><th class="num">f<sub>s</sub> %</th><th class="num">Δq<sub>c</sub> max [MPa]</th><th class="num">Δf<sub>s</sub> max [kPa]</th></tr></thead>
-    <tbody>${CPT.map(t=>{const f=t.filtru; return `<tr><td><a href="#/cpt/${t.id}"><b>${t.id}</b></a></td><td class="num">${f.n}</td><td class="num">${f.opriri}</td><td class="num">${f.qc_F1}</td><td class="num">${f.qc_F2}</td><td class="num">${f.qc_F3}</td><td class="num">${n2(f.qc_pct)}</td><td class="num">${f.fs_F1}</td><td class="num">${f.fs_F2}</td><td class="num">${f.fs_F3}</td><td class="num">${n2(f.fs_pct)}</td><td class="num">${n2(f.dqc_max)}</td><td class="num">${n1(f.dfs_max)}</td></tr>`}).join('')}
-    <tr style="font-weight:600"><td>Total</td><td class="num">${tot('n')}</td><td class="num">${tot('opriri')}</td><td class="num">${tot('qc_F1')}</td><td class="num">${tot('qc_F2')}</td><td class="num">${tot('qc_F3')}</td><td class="num">${n2(100*(tot('qc_F1')+tot('qc_F2')+tot('qc_F3'))/tot('n'))}</td><td class="num">${tot('fs_F1')}</td><td class="num">${tot('fs_F2')}</td><td class="num">${tot('fs_F3')}</td><td class="num">${n2(100*(tot('fs_F1')+tot('fs_F2')+tot('fs_F3'))/tot('n'))}</td><td></td><td></td></tr></tbody></table></div></section>
-  <section class="block"><div class="sec-h"><h2>De ce aceste reguli</h2></div><div class="in"><ul class="cl">
-    <li><b>F2 este cea mai frecventă corecție.</b> La fiecare metru, când se adaugă o tijă, penetrarea se oprește; la repornire f<sub>s</sub> scade cu circa 15–30 % și își revine în 5–6 cm, iar q<sub>c</sub> are o cădere de o citire. Efectul apare la aceeași adâncime relativă în toate cele ${META.nr} înregistrări și ține de procedeu, nu de teren.</li>
-    <li><b>F1</b> elimină citirile fără sens fizic: prima citire de la suprafață (q<sub>c</sub> = 0) și frecările negative de la refuz.</li>
-    <li><b>F3</b> corectează doar vârfuri de cel mult 3 cm. Zonele slabe sau tari mai groase de atât sunt păstrate, pentru că pot fi straturi subțiri reale.</li>
-    <li><b>Refuzul nu este valoare aberantă.</b> Creșterea rapidă a q<sub>c</sub> la baza sondajelor ${CPT.filter(t=>t.refuz).map(t=>t.id).join(', ')} rămâne în date și este marcată ca strat separat.</li>
-  </ul></div></section>`;
 }
 
 /* ---------- foto ---------- */
@@ -584,7 +563,6 @@ function route(){
   if(h.startsWith('/cpt/')){ nav='/cpt'; renderDetail(decodeURIComponent(h.slice(5))); }
   else if(h==='/cpt'){ nav='/cpt'; renderList(); }
   else if(h==='/strat'){ nav=h; renderStrat(); }
-  else if(h==='/filtrare'){ nav=h; renderFilter(); }
   else if(h==='/foto'){ nav=h; renderFoto(); }
   else if(h==='/tabel'){ nav=h; renderTable(); }
   else renderHome();

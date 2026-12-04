@@ -10,7 +10,7 @@ Aplicație web statică (fără backend) pentru raportarea penetrărilor statice
   comparația cu Dăeni (loess în CPT, foraje oprite în șist verde, hartă).
 - **CPT** – pentru fiecare test: q<sub>c</sub> și f<sub>s</sub> brute și filtrate, R<sub>f</sub>, I<sub>c</sub>, SBTn (Robertson 2009),
   coloana stratului geotehnic, medii pe benzi de 1 m, deriva de zero, poziția GPS, fotografiile de teren.
-- **Filtrare**, **Foto**, **Tabel** (centralizator + CSV + documente).
+- **Foto**, **Tabel** (centralizator + CSV + documente).
 
 ## Structura
 
